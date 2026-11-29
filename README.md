@@ -1,5 +1,15 @@
 # Loon Rules
 
+## LocalDevVPN 本地回环替代（Seal / SideStore）
+
+在 Loon（Build 1007 及以上，如 `3.5.3(1014)`）「插件」中订阅：
+
+```text
+https://raw.githubusercontent.com/Zephyric21/loon-rules/main/localdevvpn-loopback.plugin
+```
+
+通过 `[General]` 的 `include-tun = 10.7.0.1/32` 与 `[IP Rewrite]` 的 `10.7.0.1 = reflect`，由 Loon 的 TUN 直接完成 `10.7.0.1` 本地回环反射，供 Seal / SideStore 本机安装与续签使用，无需切换至独立的 LocalDevVPN。不包含 MITM、证书、节点或 DNS 修改；若个别环境回环仍不通，可再视情况补充 `ipv6-vif = off`。
+
 ## 不背单词
 
 在 Loon「插件」中订阅：

@@ -1,0 +1,11 @@
+#!name=LocalDevVPN 本地回环替代
+#!desc=使用 Loon (Build 1007+) 的 include-tun 与 [IP Rewrite] reflect 替代 LocalDevVPN，供 Seal / SideStore 本机安装与续签。
+#!author=Zephyric21
+#!date=2026-11-30
+#!loon_version=3.5.3(1007)
+
+[General]
+include-tun = 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
